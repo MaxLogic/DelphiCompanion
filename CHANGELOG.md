@@ -5,10 +5,12 @@ All notable user-visible changes to this project will be documented in this file
 ## [Unreleased]
 
 ### Added
+- Options now include persisted switches for screen-reader support and the AI bridge, backed by the Accessibility Framework submodule. (T-010)
 - Problems dialog now copies selected entries with Ctrl+C in an AI-friendly text format. (T-007)
 - Problems dialog now supports selectable copy path formats (full/repo-relative/project-relative, Windows/WSL). (T-008)
 
 ### Changed
+- Options dialog now groups shortcuts, compile feedback, and IDE integration clearly, with unclipped actions at standard and high DPI. (T-011)
 - Project/group opening now avoids merging into the current project group when the target is not part of it. (T-002)
 
 ### Fixed

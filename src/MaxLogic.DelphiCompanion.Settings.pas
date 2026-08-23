@@ -34,6 +34,13 @@ type
     class procedure LoadLoggingEnabled(out aEnabled: Boolean); static;
     class procedure SaveLoggingEnabled(aEnabled: Boolean); static;
 
+    class function DefaultScreenReaderEnabled: Boolean; static;
+    class function DefaultAiBridgeEnabled: Boolean; static;
+    class procedure LoadAccessibilityFeatures(out aScreenReaderEnabled: Boolean;
+      out aAiBridgeEnabled: Boolean); static;
+    class procedure SaveAccessibilityFeatures(aScreenReaderEnabled: Boolean;
+      aAiBridgeEnabled: Boolean); static;
+
     class function DefaultFocusErrorInsight: TShortCut; static;
     class procedure LoadFocusErrorInsightShortcut(out aSc: TShortCut); static;
     class procedure SaveFocusErrorInsightShortcut(aSc: TShortCut); static;
@@ -88,6 +95,8 @@ const
 
   CIniSectionAccessibility = 'Accessibility';
   CIniKeyFocusErrorInsight = 'FocusErrorInsightShortcut';
+  CIniKeyScreenReaderEnabled = 'ScreenReaderEnabled';
+  CIniKeyAiBridgeEnabled = 'AiBridgeEnabled';
 
   CIniSectionProblems = 'Problems';
   CIniKeyCopyPathMode = 'CopyPathMode';
@@ -268,6 +277,59 @@ begin
   lIni.CaseSensitive := False;
 
   lIni.WriteBool(CIniSectionLogging, CIniKeyLoggingEnabled, aEnabled);
+  lIni.UpdateFile;
+end;
+
+class function TMdcSettings.DefaultScreenReaderEnabled: Boolean;
+begin
+  Result := False;
+end;
+
+class function TMdcSettings.DefaultAiBridgeEnabled: Boolean;
+begin
+  Result := False;
+end;
+
+class procedure TMdcSettings.LoadAccessibilityFeatures(out aScreenReaderEnabled: Boolean;
+  out aAiBridgeEnabled: Boolean);
+var
+  lIni: TMemIniFile;
+  g: IGarbo;
+  lIniName: string;
+begin
+  aScreenReaderEnabled := DefaultScreenReaderEnabled;
+  aAiBridgeEnabled := DefaultAiBridgeEnabled;
+
+  lIniName := GetConfigFileName;
+  if not FileExists(lIniName) then
+    Exit;
+
+  GC(lIni, TMemIniFile.Create(lIniName, TEncoding.UTF8), g);
+  lIni.CaseSensitive := False;
+
+  aScreenReaderEnabled := lIni.ReadBool(CIniSectionAccessibility, CIniKeyScreenReaderEnabled,
+    aScreenReaderEnabled);
+  aAiBridgeEnabled := lIni.ReadBool(CIniSectionAccessibility, CIniKeyAiBridgeEnabled, aAiBridgeEnabled);
+end;
+
+class procedure TMdcSettings.SaveAccessibilityFeatures(aScreenReaderEnabled: Boolean;
+  aAiBridgeEnabled: Boolean);
+var
+  lIni: TMemIniFile;
+  g: IGarbo;
+  lIniName: string;
+  lDir: string;
+begin
+  lIniName := GetConfigFileName;
+  lDir := ExtractFilePath(lIniName);
+  if lDir <> '' then
+    ForceDirectories(lDir);
+
+  GC(lIni, TMemIniFile.Create(lIniName, TEncoding.UTF8), g);
+  lIni.CaseSensitive := False;
+
+  lIni.WriteBool(CIniSectionAccessibility, CIniKeyScreenReaderEnabled, aScreenReaderEnabled);
+  lIni.WriteBool(CIniSectionAccessibility, CIniKeyAiBridgeEnabled, aAiBridgeEnabled);
   lIni.UpdateFile;
 end;
 

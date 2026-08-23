@@ -148,7 +148,7 @@
         <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;Xml;Data;Datasnap;Web;Soap;$(DCC_Namespace)</DCC_Namespace>
         <VerInfo_Locale>1045</VerInfo_Locale>
         <VerInfo_Keys>CompanyName=;FileDescription=;FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=;ProductVersion=1.0.0.0;Comments=;CFBundleName=</VerInfo_Keys>
-        <DCC_UnitSearchPath>..\src;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>..\src;..\delphi-accessibility-framework\src;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_BplOutput>$(BDSCOMMONDIR)\Bpl</DCC_BplOutput>
         <DCC_DcpOutput>$(BDSCOMMONDIR)\Dcp</DCC_DcpOutput>
         <DesignOnlyPackage>true</DesignOnlyPackage>
@@ -265,6 +265,7 @@
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.Pickers.pas"/>
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.Providers.pas"/>
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.Settings.pas"/>
+        <DCCReference Include="..\src\MaxLogic.DelphiCompanion.Accessibility.pas"/>
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.Integration.pas"/>
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.OptionsForm.pas"/>
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.IdeApi.pas"/>
@@ -272,6 +273,19 @@
         <DCCReference Include="..\src\MaxLogic.DelphiCompanion.FocusErrorInsight.pas"/>
         <DCCReference Include="..\src\maxLogic.DelphiCompanion.Logger.pas"/>
         <DCCReference Include="..\src\maxLogic.DelphiCompanion.IdeUiInspector.pas"/>
+        <DCCReference Include="..\src\MaxLogic.DelphiCompanion.UnitPathUtils.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.AgentBridge.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.AgentBridge.PipeServer.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Diagnostics.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Framework.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Hints.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Manager.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Msaa.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.ProviderCore.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Scanner.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Text.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.UIAutomationCore.pas"/>
+        <DCCReference Include="..\delphi-accessibility-framework\src\MaxLogic.Accessibility.VclAdapters.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
             <DependentOn>..\..\MaxLogicFoundation\MaxLogicDefault.optset</DependentOn>

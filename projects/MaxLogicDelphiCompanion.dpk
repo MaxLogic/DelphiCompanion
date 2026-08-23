@@ -48,13 +48,26 @@ contains
   MaxLogic.DelphiCompanion.Pickers in '..\src\MaxLogic.DelphiCompanion.Pickers.pas',
   MaxLogic.DelphiCompanion.Providers in '..\src\MaxLogic.DelphiCompanion.Providers.pas',
   MaxLogic.DelphiCompanion.Settings in '..\src\MaxLogic.DelphiCompanion.Settings.pas',
+  MaxLogic.DelphiCompanion.Accessibility in '..\src\MaxLogic.DelphiCompanion.Accessibility.pas',
   MaxLogic.DelphiCompanion.Integration in '..\src\MaxLogic.DelphiCompanion.Integration.pas',
   MaxLogic.DelphiCompanion.OptionsForm in '..\src\MaxLogic.DelphiCompanion.OptionsForm.pas',
   MaxLogic.DelphiCompanion.IdeApi in '..\src\MaxLogic.DelphiCompanion.IdeApi.pas',
   MaxLogic.DelphiCompanion.CompileSounds in '..\src\MaxLogic.DelphiCompanion.CompileSounds.pas',
   MaxLogic.DelphiCompanion.FocusErrorInsight in '..\src\MaxLogic.DelphiCompanion.FocusErrorInsight.pas',
   maxLogic.DelphiCompanion.Logger in '..\src\maxLogic.DelphiCompanion.Logger.pas',
-  maxLogic.DelphiCompanion.IdeUiInspector in '..\src\maxLogic.DelphiCompanion.IdeUiInspector.pas';
+  maxLogic.DelphiCompanion.IdeUiInspector in '..\src\maxLogic.DelphiCompanion.IdeUiInspector.pas',
+  MaxLogic.DelphiCompanion.UnitPathUtils in '..\src\MaxLogic.DelphiCompanion.UnitPathUtils.pas',
+  MaxLogic.Accessibility.AgentBridge in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.AgentBridge.pas',
+  MaxLogic.Accessibility.AgentBridge.PipeServer in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.AgentBridge.PipeServer.pas',
+  MaxLogic.Accessibility.Diagnostics in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Diagnostics.pas',
+  MaxLogic.Accessibility.Framework in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Framework.pas',
+  MaxLogic.Accessibility.Hints in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Hints.pas',
+  MaxLogic.Accessibility.Manager in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Manager.pas',
+  MaxLogic.Accessibility.Msaa in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Msaa.pas',
+  MaxLogic.Accessibility.ProviderCore in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.ProviderCore.pas',
+  MaxLogic.Accessibility.Scanner in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Scanner.pas',
+  MaxLogic.Accessibility.Text in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.Text.pas',
+  MaxLogic.Accessibility.UIAutomationCore in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.UIAutomationCore.pas',
+  MaxLogic.Accessibility.VclAdapters in '..\delphi-accessibility-framework\src\MaxLogic.Accessibility.VclAdapters.pas';
 
 end.
-

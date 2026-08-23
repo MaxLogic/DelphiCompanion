@@ -1,0 +1,4 @@
+[submodule "delphi-accessibility-framework"]
+	path = delphi-accessibility-framework
+	url = https://github.com/MaxLogic/delphi-accessibility-framework.git
+	branch = main

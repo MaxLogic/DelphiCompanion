@@ -8,6 +8,9 @@ uses
   DUnitX.Loggers.Console,
   DUnitX.TestFramework,
   DUnitX.TestRunner,
+  AccessibilityTests in 'AccessibilityTests.pas',
+  OptionsFormTests in 'OptionsFormTests.pas',
+  SettingsTests in 'SettingsTests.pas',
   UnitPathUtilsTests in 'UnitPathUtilsTests.pas';
 
 var

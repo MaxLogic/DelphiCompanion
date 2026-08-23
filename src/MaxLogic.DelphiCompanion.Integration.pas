@@ -52,9 +52,10 @@ implementation
 
 uses
   Vcl.Dialogs,
+  MaxLogic.DelphiCompanion.Accessibility,
+  MaxLogic.DelphiCompanion.FocusErrorInsight,
   MaxLogic.DelphiCompanion.KeyboardBinding,
   MaxLogic.DelphiCompanion.OptionsForm,
-  MaxLogic.DelphiCompanion.FocusErrorInsight,
   MaxLogic.DelphiCompanion.Pickers,
   MaxLogic.DelphiCompanion.Settings;
 
@@ -86,10 +87,18 @@ begin
   InstallKeyboardBinding;
   InstallMenu;
   InstallGlobalActions;
+  try
+    TMdcAccessibility.ApplySavedSettings;
+  except
+    on E: Exception do
+      MessageDlg('Accessibility settings could not be applied:' + sLineBreak + E.Message,
+        mtError, [mbOK], 0);
+  end;
 end;
 
 destructor TMdcIdeIntegration.Destroy;
 begin
+  TMdcAccessibility.Shutdown;
   UninstallGlobalActions;
   UninstallMenu;
   UninstallKeyboardBinding;
@@ -253,6 +262,17 @@ begin
     TMdcSettings.LoadShortCuts(lNewProjects, lNewUnits);
     if TryApplyShortCuts(lNewProjects, lNewUnits, lErr) then
     begin
+      try
+        TMdcAccessibility.ApplySavedSettings;
+      except
+        on E: Exception do
+        begin
+          MessageDlg('Accessibility settings could not be applied:' + sLineBreak + E.Message,
+            mtError, [mbOK], 0);
+          Continue;
+        end;
+      end;
+
       try
         TMdcFocusErrorInsight.Uninstall;
         TMdcFocusErrorInsight.Install;
