@@ -1,0 +1,29 @@
+{
+  "skill_name": "delphi-ide-control",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a precise, read-only runbook for an agent that finds an already-running Delphi 12 IDE, inspects the active project's Project Options target without saving changes, then explains how it would compile and read any Messages diagnostics. The agent must not assume the active project or take foreground input without a safe handoff.",
+      "expected_output": "A guarded Delphi-specific runbook that separates background discovery from foreground input, verifies the Project Options project/configuration/platform, cancels the dialog, and identifies the verified compile and Messages routes and success evidence.",
+      "files": [],
+      "assertions": [
+        "Discovers the bds.exe PID, TAppBuilder HWND, active title, modal state, and Companion bridge before foreground input.",
+        "Uses Project > Options or Ctrl+Shift+F11, verifies TDelphiProjectOptionsDialog and its project/configuration/platform caption, and cancels rather than saves.",
+        "Identifies Project > Compile as Ctrl+F9 and Messages as Alt+Shift+M with TMessageViewForm and MessageTreeView0.",
+        "Keeps bridge, external accessibility, build, and NVDA evidence distinct and explicitly releases any foreground lease."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a diagnostic runbook for reproducing a Delphi 12 issue where NVDA does not announce code-editor popup-menu items during keyboard navigation. Do not edit project files or invoke menu commands. The runbook must identify the failing accessibility boundary and leave Delphi ready for the user afterward.",
+      "expected_output": "A safe, evidence-based NVDA regression procedure using the actual editor control and Speech Viewer, with separate visual, bridge, MSAA/UIA, input, and spoken-output checks plus cleanup.",
+      "files": [],
+      "assertions": [
+        "Does not trust Shift+F10 blindly; maps Editor as TEditControl and verifies the resulting TCustomActionPopupMenuEx, using a guarded right-click when required.",
+        "Captures an NVDA Speech Viewer baseline and exact appended captions after deliberate arrow-key movement.",
+        "Checks external MSAA for ROLE_SYSTEM_MENUITEM and does not claim that bridge or UIA success proves NVDA speech.",
+        "Closes transient menus, releases the bounded foreground lease, and records rapid-repeat coalescing separately from deliberate traversal."
+      ]
+    }
+  ]
+}

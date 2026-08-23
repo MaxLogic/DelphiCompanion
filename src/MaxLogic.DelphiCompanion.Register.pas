@@ -8,9 +8,10 @@ implementation
 
 uses
   ToolsAPI,
-  MaxLogic.DelphiCompanion.Wizard,
+  MaxLogic.DelphiCompanion.Accessibility,
   MaxLogic.DelphiCompanion.CompileSounds,
-  MaxLogic.DelphiCompanion.FocusErrorInsight;
+  MaxLogic.DelphiCompanion.FocusErrorInsight,
+  MaxLogic.DelphiCompanion.Wizard;
 
 procedure Register;
 begin
@@ -22,6 +23,7 @@ end;
 initialization
 
 finalization
+  TMdcAccessibility.Shutdown;
   try
     if BorlandIDEServices <> nil then
     begin

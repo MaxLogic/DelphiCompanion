@@ -6,6 +6,7 @@ All notable user-visible changes to this project will be documented in this file
 
 ### Added
 - Options now include persisted switches for screen-reader support and the AI bridge, backed by the Accessibility Framework submodule. (T-010)
+- A Delphi IDE control skill now documents verified, guarded routes for Projects, Project Options, Object Inspector, compilation, Messages, debugger windows, and NVDA acceptance evidence. (T-013)
 - Problems dialog now copies selected entries with Ctrl+C in an AI-friendly text format. (T-007)
 - Problems dialog now supports selectable copy path formats (full/repo-relative/project-relative, Windows/WSL). (T-008)
 
@@ -14,6 +15,7 @@ All notable user-visible changes to this project will be documented in this file
 - Project/group opening now avoids merging into the current project group when the target is not part of it. (T-002)
 
 ### Fixed
+- Keyboard navigation in Delphi's main and code-editor action menus now announces selected command captions through NVDA. (T-013)
 - Units picker opens `.pas` in the source editor view instead of the form designer. (T-001)
 - Units picker now normalizes unit file paths before deduplication, so search-path entries with doubled `\` do not appear twice. (T-009)
 - Picker shortcuts now work outside the editor; units picker only opens when a project is available. (T-003)

@@ -23,6 +23,8 @@ type
     procedure Apply_EnablesAndDisablesAiBridgeSupport;
     [Test]
     procedure ApplySavedSettings_AppliesPersistedFeatures;
+    [Test]
+    procedure Shutdown_RestoresInstalledWindowProcedureAndIsIdempotent;
   end;
 
 implementation
@@ -30,7 +32,7 @@ implementation
 uses
   System.IOUtils, System.SysUtils,
   Winapi.Windows,
-  Vcl.Forms,
+  Vcl.Controls, Vcl.Forms,
   MaxLogic.Accessibility.AgentBridge,
   MaxLogic.Accessibility.AgentBridge.PipeServer,
   MaxLogic.Accessibility.Manager,
@@ -102,6 +104,32 @@ begin
 
   Assert.IsTrue(TAccessibilityAgentBridgePipeServer.Running);
   Assert.IsTrue(TAccessibilityAgentBridge.MutationEnabled);
+end;
+
+procedure TMdcAccessibilityTests.Shutdown_RestoresInstalledWindowProcedureAndIsIdempotent;
+var
+  lForm: TForm;
+  lOriginalWindowProc: TWndMethod;
+begin
+  lForm := TForm.CreateNew(nil);
+  try
+    lOriginalWindowProc := lForm.WindowProc;
+    TMdcSettings.SaveAccessibilityFeatures(True, True);
+    TMdcAccessibility.ApplySavedSettings;
+
+    Assert.AreNotEqual(TMethod(lOriginalWindowProc).Code, TMethod(lForm.WindowProc).Code);
+
+    TMdcAccessibility.Shutdown;
+    TMdcAccessibility.Shutdown;
+
+    Assert.AreEqual(TMethod(lOriginalWindowProc).Code, TMethod(lForm.WindowProc).Code);
+    Assert.AreEqual(TMethod(lOriginalWindowProc).Data, TMethod(lForm.WindowProc).Data);
+    Assert.AreEqual(0, TAccessibilityManagerInternals.InstalledFormCount);
+    Assert.IsFalse(TAccessibilityAgentBridgePipeServer.Running);
+    Assert.IsFalse(TAccessibilityAgentBridge.MutationEnabled);
+  finally
+    lForm.Free;
+  end;
 end;
 
 initialization
