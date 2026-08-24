@@ -81,3 +81,6 @@ sfx
 /project.zip
 /spec.md
 /docus/The-Delphi-IDE-Open-Tools-API-Version-1.1
+.agents/
+.codex/
+.claude/skills/

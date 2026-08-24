@@ -1,14 +1,19 @@
 # MaxLogic Delphi Companion
 
-MaxLogic Delphi Companion (MDC) is a RAD Studio Delphi 12+ IDE add-in that makes Delphi fully accessible to screen readers and straightforward for an AI agent to control. It also provides fast project and unit navigation, a Problems dialog for Error Insight/build messages, and persistent configuration.
+MaxLogic Delphi Companion (MDC) is a RAD Studio Delphi 12+ IDE add-in that makes Delphi fully accessible to screen readers and gives AI agents a direct, structured way to control the running IDE.
+
+With screen-reader support enabled, Delphi forms, dialogs, controls, focus changes, and owner-drawn action menus are exposed through UI Automation and MSAA. NVDA can announce keyboard navigation in the main menu and code-editor popup menus, not only items under the mouse pointer. With the AI bridge enabled, an agent can inspect and operate Delphi by form, control, and action identity instead of guessing from screenshots and fixed coordinates.
+
+MDC also provides fast project and unit navigation, a Problems dialog for Error Insight and build messages, and persistent configuration.
 
 ## Features
 
 ### Screen-reader Accessibility and AI Control
 
-- Screen-reader support installs the [MaxLogic Delphi Accessibility Framework](https://github.com/MaxLogic/delphi-accessibility-framework) across the Delphi IDE. It exposes VCL forms, dialogs, controls, values, state, relationships, focus, and change events through Microsoft UI Automation, making the Delphi development environment accessible to Windows screen readers. NVDA is the primary practical target.
-- AI bridge support starts a local structured-control server with mutations enabled. An AI agent can inspect Delphi forms and controls, invoke named actions and menu commands, edit supported values, navigate focus, operate bridge-visible modal dialogs, and verify the resulting VCL state without relying only on screen coordinates.
+- Screen-reader support installs the [MaxLogic Delphi Accessibility Framework](https://github.com/MaxLogic/delphi-accessibility-framework) across the IDE. It exposes VCL forms, dialogs, controls, values, state, relationships, focus, and change events through UI Automation and MSAA. It also corrects Delphi action-menu focus events so NVDA reads keyboard-selected commands in the main menu and code-editor popup menus.
+- AI bridge support starts a local structured-control server with mutations enabled. An AI agent can inspect Delphi forms and controls, invoke named actions and menu commands, edit supported values, navigate focus, operate bridge-visible modal dialogs, and verify the resulting VCL state. These operations target named IDE objects rather than screen positions.
 - The bridge uses the process-specific named pipe `\\.\pipe\MaxLogicAccessibilityAgentBridge.<bds-process-id>`.
+- The included [`delphi-ide-control` skill](agent-skills/delphi-ide-control/SKILL.md) documents verified routes for Projects, units, Project Options, Object Inspector, compile and build commands, Messages, debugger windows, menu speech, and safe foreground handoff when real keyboard or pointer input is required.
 - Both features are explicit, independent options. They are disabled by default and persist across IDE sessions.
 
 ### Projects Picker
@@ -68,6 +73,22 @@ MaxLogic Delphi Companion (MDC) is a RAD Studio Delphi 12+ IDE add-in that makes
 2. Open `projects/MaxLogicDelphiCompanion.dpk` in Delphi 12.
 3. Build and install the package.
 4. Open **Tools > MaxLogic Delphi Companion Options** to enable screen-reader support, AI bridge support, or configure shortcuts and other behavior.
+
+## Using the AI Bridge
+
+1. Enable **AI bridge support** in **Tools > MaxLogic Delphi Companion Options**.
+2. Find the process ID of the Delphi `bds.exe` instance to control.
+3. Connect to `\\.\pipe\MaxLogicAccessibilityAgentBridge.<bds-process-id>` and discover the live forms and controls before issuing commands. The [bridge protocol reference](delphi-accessibility-framework/docs/agent-bridge.md) documents the JSON requests, mutation commands, snapshot rules, and safety checks.
+4. Use the included [`delphi-ide-control` skill](agent-skills/delphi-ide-control/SKILL.md) for Delphi-specific navigation, evidence checks, and guarded keyboard or pointer work.
+
+The bundled desktop-control helper can verify the connection and list visible Delphi forms:
+
+```powershell
+python .\delphi-accessibility-framework\agent-skills\windows-desktop-control\scripts\windows_desktop_control.py probe-bridge --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
+python .\delphi-accessibility-framework\agent-skills\windows-desktop-control\scripts\windows_desktop_control.py bridge-forms --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
+```
+
+The bridge is local Windows IPC, not a network listener. A connected local agent can modify IDE state while the option is enabled. Disable the option to stop the server and reject further bridge commands.
 
 ## Notes
 
