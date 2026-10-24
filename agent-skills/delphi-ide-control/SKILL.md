@@ -17,7 +17,7 @@ Use this skill together with `$windows-desktop-control`. Read
 3. Map the exact form or control before mutation. Prefer bridge refs for stable VCL forms; never reuse a ref after a bridge mutation invalidates its snapshot.
 4. Use real keyboard or pointer input only for behavior that requires it. Announce the takeover, acquire a bounded foreground lease for the exact Delphi PID and current top-level HWND, activate that HWND inside the lease, guard every input, and release in `finally`.
 5. Re-discover after every modal transition. Menus and editor popups use ephemeral HWNDs and must not be cached.
-6. Verify the result through the strongest applicable boundary: IDE state, external UIA/MSAA, build output, or NVDA Speech Viewer. Release any foreground session before reporting or pausing.
+6. Verify the result through the strongest applicable boundary: IDE state, external UIA/MSAA, build output, or NVDA Speech Viewer. Keep one announced foreground session across related actions, brief inspections, and short waits, renewing its bounded lease as needed. A progress update does not require release and immediate reacquisition. Release when the authorized batch ends, before a lengthy pause or user handoff, or immediately on a stop request or failed safety check.
 
 ## Safety rules
 
