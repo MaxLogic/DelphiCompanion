@@ -84,3 +84,6 @@ sfx
 .agents/
 .codex/
 .claude/skills/
+
+# TMS Smart Setup build output (tmsbuild.yaml)
+/projects/[0-9][0-9].0/
