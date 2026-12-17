@@ -6,7 +6,7 @@ Use this plan when discovering a new Delphi version, keyboard mapping, desktop l
 
 - Inventory all `bds.exe` processes, `TAppBuilder` windows, modal owners, active project titles, NVDA, and Speech Viewer.
 - Probe Delphi Companion bridge capabilities and mutation mode without taking foreground.
-- Certify takeover, exact-HWND guards, modal retargeting, timeout/watchdog release, and post-run no-lease residue.
+- Check that real input reaches only the exact Delphi HWND, that the foreground target is re-confirmed after each modal transition, and that no menu or popup stays open after the run.
 
 ## 2. Main menus and editor popup
 

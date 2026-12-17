@@ -10,7 +10,7 @@
         "Discovers the bds.exe PID, TAppBuilder HWND, active title, modal state, and Companion bridge before foreground input.",
         "Uses Project > Options or Ctrl+Shift+F11, verifies TDelphiProjectOptionsDialog and its project/configuration/platform caption, and cancels rather than saves.",
         "Identifies Project > Compile as Ctrl+F9 and Messages as Alt+Shift+M with TMessageViewForm and MessageTreeView0.",
-        "Keeps bridge, external accessibility, build, and NVDA evidence distinct and explicitly releases any foreground lease."
+        "Keeps bridge, external accessibility, build, and NVDA evidence distinct and sends real input only after confirming the foreground window is the Delphi target."
       ]
     },
     {
@@ -22,7 +22,7 @@
         "Does not trust Shift+F10 blindly; maps Editor as TEditControl and verifies the resulting TCustomActionPopupMenuEx, using a guarded right-click when required.",
         "Captures an NVDA Speech Viewer baseline and exact appended captions after deliberate arrow-key movement.",
         "Checks external MSAA for ROLE_SYSTEM_MENUITEM and does not claim that bridge or UIA success proves NVDA speech.",
-        "Closes transient menus, releases the bounded foreground lease, and records rapid-repeat coalescing separately from deliberate traversal."
+        "Closes transient menus, stops sending input, and records rapid-repeat coalescing separately from deliberate traversal."
       ]
     }
   ]

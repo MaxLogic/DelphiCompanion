@@ -11,6 +11,7 @@ All notable user-visible changes to this project will be documented in this file
 - Problems dialog now supports selectable copy path formats (full/repo-relative/project-relative, Windows/WSL). (T-008)
 
 ### Changed
+- The Delphi IDE control skill now pairs with the renamed `delphi-agent-bridge` skill and sends real keyboard or pointer input through the harness's computer use. The announced foreground lease is gone, because the bridge helper no longer provides it.
 - Options dialog now groups shortcuts, compile feedback, and IDE integration clearly, with unclipped actions at standard and high DPI. (T-011)
 - Project/group opening now avoids merging into the current project group when the target is not part of it. (T-002)
 
