@@ -81,11 +81,11 @@ MDC also provides fast project and unit navigation, a Problems dialog for Error 
 3. Connect to `\\.\pipe\MaxLogicAccessibilityAgentBridge.<bds-process-id>` and discover the live forms and controls before issuing commands. The [bridge protocol reference](delphi-accessibility-framework/docs/agent-bridge.md) documents the JSON requests, mutation commands, snapshot rules, and safety checks.
 4. Use the included [`delphi-ide-control` skill](agent-skills/delphi-ide-control/SKILL.md) for Delphi-specific navigation, evidence checks, and guarded keyboard or pointer work.
 
-The bundled desktop-control helper can verify the connection and list visible Delphi forms:
+The bundled bridge helper can verify the connection and list visible Delphi forms:
 
 ```powershell
-python .\delphi-accessibility-framework\agent-skills\windows-desktop-control\scripts\windows_desktop_control.py probe-bridge --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
-python .\delphi-accessibility-framework\agent-skills\windows-desktop-control\scripts\windows_desktop_control.py bridge-forms --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
+python .\delphi-accessibility-framework\agent-skills\delphi-agent-bridge\scripts\delphi_agent_bridge.py probe-bridge --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
+python .\delphi-accessibility-framework\agent-skills\delphi-agent-bridge\scripts\delphi_agent_bridge.py bridge-forms --pipe-name MaxLogicAccessibilityAgentBridge.<bds-process-id>
 ```
 
 The bridge is local Windows IPC, not a network listener. A connected local agent can modify IDE state while the option is enabled. Disable the option to stop the server and reject further bridge commands.
